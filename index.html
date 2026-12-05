@@ -1,0 +1,1238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>THE LOCALS</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <div class="logo">
+        THE <span>LOCALS</span>
+    </div>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+
+        <li>
+            <a href="#home">Home</a>
+        </li>
+
+        <li>
+            <a href="#menu">Menu</a>
+        </li>
+
+        <li>
+            <a href="#about">About Us</a>
+        </li>
+
+        <li>
+            <a href="tel:+911234567890">Call Us</a>
+        </li>
+
+        <li class="social-dropdown">
+
+            <a href="#socials">
+                Socials ▾
+            </a>
+
+            <div class="social-menu">
+
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+                <a href="#">X / Twitter</a>
+                <a href="#">YouTube</a>
+
+            </div>
+
+        </li>
+
+    </ul>
+
+    <!-- NAV ACTIONS -->
+
+    <div class="nav-actions">
+
+        <!-- MUSIC CONTROL -->
+        <div class="music-control">
+
+            <button
+                id="musicToggle"
+                class="music-button"
+                type="button"
+                aria-label="Music controls"
+                aria-expanded="false">
+
+                ♫
+
+            </button>
+
+            <div
+                class="music-menu"
+                id="musicMenu">
+
+                <div class="music-menu-title">
+                    MUSIC
+                </div>
+
+                <button
+                    id="musicPlay"
+                    class="music-menu-button"
+                    type="button">
+
+                    ▶ Play Music
+
+                </button>
+
+                <label
+                    class="music-volume"
+                    for="musicVolume">
+
+                    <span>
+                        Volume
+                    </span>
+
+                    <input
+                        id="musicVolume"
+                        type="range"
+                        min="0"
+                        max="1"
+                        step="0.01"
+                        value="0.12">
+
+                    <span
+                        id="musicVolumeValue">
+                        12%
+                    </span>
+
+                </label>
+
+                <button
+                    id="musicMute"
+                    class="music-menu-button"
+                    type="button">
+
+                    Turn Off Music
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- CART BUTTON -->
+
+        <button
+            class="cart-button"
+            type="button"
+            onclick="openCart()">
+
+            <span class="cart-icon">
+                🛒
+            </span>
+
+            <span>
+                Cart
+            </span>
+
+            <span
+                class="cart-count"
+                id="cartCount">
+
+                0
+
+            </span>
+
+        </button>
+
+    </div>
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            Cozy Restaurant · Made For Locals
+        </div>
+
+        <h1>
+            THE<br>
+            <span>LOCALS</span>
+        </h1>
+
+        <p>
+            Honest food. Good people. No unnecessary fuss.
+            A neighborhood restaurant built around the things
+            that bring people to the table.
+        </p>
+
+        <a href="#categories" class="hero-button">
+            Explore The Menu
+        </a>
+
+    </div>
+
+    <!-- ================= AUTO MENU SHOWCASE ================= -->
+    <div class="hero-showcase" aria-label="Featured menu items">
+        <div class="showcase-track" id="showcaseTrack"></div>
+    </div>
+
+</section>
+
+
+<!-- ================= CATEGORY CARDS ================= -->
+
+<section class="categories" id="categories">
+
+    <div class="section-heading">
+
+        <small>
+            What are you craving?
+        </small>
+
+        <h2>
+            Explore Our Menu
+        </h2>
+
+    </div>
+
+
+    <div class="cards">
+
+        <a href="#starters" class="card">
+
+            <span class="card-number">
+                01
+            </span>
+
+            <h3>
+                Starters
+            </h3>
+
+            <p>
+                Small plates. Big first impressions.
+            </p>
+
+        </a>
+
+
+        <a href="#mains" class="card">
+
+            <span class="card-number">
+                02
+            </span>
+
+            <h3>
+                Mains
+            </h3>
+
+            <p>
+                The good stuff. Made to satisfy.
+            </p>
+
+        </a>
+
+
+        <a href="#drinks" class="card">
+
+            <span class="card-number">
+                03
+            </span>
+
+            <h3>
+                Drinks
+            </h3>
+
+            <p>
+                Cold, refreshing and worth staying for.
+            </p>
+
+        </a>
+
+
+        <a href="#desserts" class="card">
+
+            <span class="card-number">
+                04
+            </span>
+
+            <h3>
+                Desserts
+            </h3>
+
+            <p>
+                Something sweet before you leave.
+            </p>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MENU ================= -->
+
+<section class="menu" id="menu">
+
+
+    <!-- STARTERS -->
+
+    <div class="menu-category" id="starters">
+
+        <div class="menu-title">
+
+            <h2>
+                Starters
+            </h2>
+
+            <span></span>
+
+        </div>
+
+
+        <div class="menu-item"
+             data-name="Truffle Fries"
+             data-price="280">
+
+            <div class="item-info">
+
+                <h3>
+                    Truffle Fries
+                </h3>
+
+                <p>
+                    Crispy fries, parmesan, herbs and truffle oil.
+                </p>
+
+            </div>
+
+            <div class="item-action">
+
+                <div class="price">
+                    ₹280
+                </div>
+
+                <button class="add-to-cart">
+                    Add
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu-item"
+             data-name="Loaded Nachos"
+             data-price="320">
+
+            <div class="item-info">
+
+                <h3>
+                    Loaded Nachos
+                </h3>
+
+                <p>
+                    Tortilla chips, cheese, jalapeños, salsa and sour cream.
+                </p>
+
+            </div>
+
+            <div class="item-action">
+
+                <div class="price">
+                    ₹320
+                </div>
+
+                <button class="add-to-cart">
+                    Add
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu-item"
+             data-name="Garlic Bread"
+             data-price="220">
+
+            <div class="item-info">
+
+                <h3>
+                    Garlic Bread
+                </h3>
+
+                <p>
+                    Toasted sourdough, roasted garlic butter and herbs.
+                </p>
+
+            </div>
+
+            <div class="item-action">
+
+                <div class="price">
+                    ₹220
+                </div>
+
+                <button class="add-to-cart">
+                    Add
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAINS -->
+
+    <div class="menu-category" id="mains">
+
+        <div class="menu-title">
+
+            <h2>
+                Mains
+            </h2>
+
+            <span></span>
+
+        </div>
+
+
+        <div class="menu-item"
+             data-name="Classic Chicken Burger"
+             data-price="420">
+
+            <div class="item-info">
+
+                <h3>
+                    Classic Chicken Burger
+                </h3>
+
+                <p>
+                    Crispy chicken, lettuce, house sauce and toasted brioche.
+                </p>
+
+            </div>
+
+            <div class="item-action">
+
+                <div class="price">
+                    ₹420
+                </div>
+
+                <button class="add-to-cart">
+                    Add
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu-item"
+             data-name="Local's Pasta"
+             data-price="450">
+
+            <div class="item-info">
+
+                <h3>
+                    Local's Pasta
+                </h3>
+
+                <p>
+                    Creamy parmesan sauce, mushrooms, herbs and pasta.
+                </p>
+
+            </div>
+
+            <div class="item-action">
+
+                <div class="price">
+                    ₹450
+                </div>
+
+                <button class="add-to-cart">
+                    Add
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu-item"
+             data-name="Smoky BBQ Chicken"
+             data-price="520">
+
+            <div class="item-info">
+
+                <h3>
+                    Smoky BBQ Chicken
+                </h3>
+
+                <p>
+                    Grilled chicken, smoky BBQ glaze, fries and house salad.
+                </p>
+
+            </div>
+
+            <div class="item-action">
+
+                <div class="price">
+                    ₹520
+                </div>
+
+                <button class="add-to-cart">
+                    Add
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- DRINKS -->
+
+    <div class="menu-category" id="drinks">
+
+        <div class="menu-title">
+
+            <h2>
+                Drinks
+            </h2>
+
+            <span></span>
+
+        </div>
+
+
+        <div class="menu-item"
+             data-name="Classic Lemonade"
+             data-price="160">
+
+            <div class="item-info">
+
+                <h3>
+                    Classic Lemonade
+                </h3>
+
+                <p>
+                    Fresh lemon, chilled water and just the right amount of sweetness.
+                </p>
+
+            </div>
+
+            <div class="item-action">
+
+                <div class="price">
+                    ₹160
+                </div>
+
+                <button class="add-to-cart">
+                    Add
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu-item"
+             data-name="Cold Coffee"
+             data-price="220">
+
+            <div class="item-info">
+
+                <h3>
+                    Cold Coffee
+                </h3>
+
+                <p>
+                    Rich cold brew blended with creamy milk.
+                </p>
+
+            </div>
+
+            <div class="item-action">
+
+                <div class="price">
+                    ₹220
+                </div>
+
+                <button class="add-to-cart">
+                    Add
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu-item"
+             data-name="Peach Iced Tea"
+             data-price="190">
+
+            <div class="item-info">
+
+                <h3>
+                    Peach Iced Tea
+                </h3>
+
+                <p>
+                    Fresh brewed tea, peach and ice.
+                </p>
+
+            </div>
+
+            <div class="item-action">
+
+                <div class="price">
+                    ₹190
+                </div>
+
+                <button class="add-to-cart">
+                    Add
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- DESSERTS -->
+
+    <div class="menu-category" id="desserts">
+
+        <div class="menu-title">
+
+            <h2>
+                Desserts
+            </h2>
+
+            <span></span>
+
+        </div>
+
+
+        <div class="menu-item"
+             data-name="Chocolate Brownie"
+             data-price="280">
+
+            <div class="item-info">
+
+                <h3>
+                    Chocolate Brownie
+                </h3>
+
+                <p>
+                    Warm chocolate brownie served with vanilla ice cream.
+                </p>
+
+            </div>
+
+            <div class="item-action">
+
+                <div class="price">
+                    ₹280
+                </div>
+
+                <button class="add-to-cart">
+                    Add
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu-item"
+             data-name="Lotus Cheesecake"
+             data-price="320">
+
+            <div class="item-info">
+
+                <h3>
+                    Lotus Cheesecake
+                </h3>
+
+                <p>
+                    Creamy cheesecake with a caramelized biscuit crust.
+                </p>
+
+            </div>
+
+            <div class="item-action">
+
+                <div class="price">
+                    ₹320
+                </div>
+
+                <button class="add-to-cart">
+                    Add
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu-item"
+             data-name="Classic Tiramisu"
+             data-price="340">
+
+            <div class="item-info">
+
+                <h3>
+                    Classic Tiramisu
+                </h3>
+
+                <p>
+                    Espresso-soaked sponge, mascarpone and cocoa.
+                </p>
+
+            </div>
+
+            <div class="item-action">
+
+                <div class="price">
+                    ₹340
+                </div>
+
+                <button class="add-to-cart">
+                    Add
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about" id="about">
+
+    <div class="eyebrow">
+        Our Story
+    </div>
+
+    <h2>
+        Made For The Neighborhood.
+    </h2>
+
+    <p>
+        THE LOCALS is a place for slow dinners, quick lunches,
+        late conversations and everything in between.
+        We believe good food doesn't need to be complicated.
+        It just needs to be made well and shared with good people.
+    </p>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer id="socials">
+
+    <div>
+
+        <h3>
+            THE LOCALS
+        </h3>
+
+        <p>
+            Good food. Good people. Always.
+        </p>
+
+    </div>
+
+
+    <div class="socials">
+
+        <a href="#">
+            Instagram
+        </a>
+
+        <a href="#">
+            Facebook
+        </a>
+
+        <a href="#">
+            X
+        </a>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= CART OVERLAY ================= -->
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+
+<!-- ================= CART DRAWER ================= -->
+
+<aside class="cart-drawer" id="cartDrawer">
+
+    <div class="cart-header">
+
+        <div>
+
+            <small>
+                YOUR ORDER
+            </small>
+
+            <h2>
+                Cart
+            </h2>
+
+        </div>
+
+        <button
+            class="close-cart"
+            onclick="closeCart()"
+            aria-label="Close cart">
+            ×
+        </button>
+
+    </div>
+
+
+    <!-- CART ITEMS -->
+
+    <div class="cart-items" id="cartItems">
+
+        <div class="empty-cart">
+
+            <div class="empty-cart-icon">
+                🛒
+            </div>
+
+            <h3>
+                Your cart is empty
+            </h3>
+
+            <p>
+                Add something delicious from the menu.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- CART FOOTER -->
+
+    <div class="cart-footer">
+
+        <div class="cart-line">
+
+            <span>
+                Subtotal
+            </span>
+
+            <strong id="cartSubtotal">
+                ₹0
+            </strong>
+
+        </div>
+
+
+        <div class="cart-line">
+
+            <span>
+                Delivery
+            </span>
+
+            <strong id="cartDelivery">
+                ₹0
+            </strong>
+
+        </div>
+
+
+        <div class="cart-total">
+
+            <span>
+                Total
+            </span>
+
+            <strong id="cartTotal">
+                ₹0
+            </strong>
+
+        </div>
+
+
+        <button
+            class="checkout-button"
+            id="checkoutButton"
+            onclick="openCheckout()"
+            disabled>
+
+            Proceed To Checkout
+
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- ================= CHECKOUT MODAL ================= -->
+
+<div class="checkout-overlay" id="checkoutOverlay">
+
+    <div class="checkout-modal">
+
+        <button
+            class="close-checkout"
+            onclick="closeCheckout()">
+            ×
+        </button>
+
+
+        <div class="checkout-heading">
+
+            <small>
+                ALMOST THERE
+            </small>
+
+            <h2>
+                Checkout
+            </h2>
+
+            <p>
+                Tell us where to send your order.
+            </p>
+
+        </div>
+
+
+        <!-- ORDER TYPE -->
+
+        <div class="order-type">
+
+            <button
+                type="button"
+                class="order-type-button active"
+                data-type="delivery">
+
+                <span>
+                    🚚
+                </span>
+
+                <div>
+                    <strong>
+                        Delivery
+                    </strong>
+
+                    <small>
+                        We'll bring it to you
+                    </small>
+                </div>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="order-type-button"
+                data-type="pickup">
+
+                <span>
+                    🏪
+                </span>
+
+                <div>
+                    <strong>
+                        Pickup
+                    </strong>
+
+                    <small>
+                        Collect from THE LOCALS
+                    </small>
+                </div>
+
+            </button>
+
+        </div>
+
+
+        <!-- CHECKOUT FORM -->
+
+        <form id="checkoutForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="customerName">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customerName"
+                        name="customerName"
+                        placeholder="Your name"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="customerPhone">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="customerPhone"
+                        name="customerPhone"
+                        placeholder="Your phone number"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <div id="deliveryFields">
+
+                <div class="form-group">
+
+                    <label for="address">
+                        House / Flat / Building
+                    </label>
+
+                    <input
+                        type="text"
+                        id="address"
+                        name="address"
+                        placeholder="House number, flat, building">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="street">
+                        Street / Area
+                    </label>
+
+                    <input
+                        type="text"
+                        id="street"
+                        name="street"
+                        placeholder="Street or locality">
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="city">
+                            City
+                        </label>
+
+                        <input
+                            type="text"
+                            id="city"
+                            name="city"
+                            placeholder="City">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="pincode">
+                            Pincode
+                        </label>
+
+                        <input
+                            type="text"
+                            id="pincode"
+                            name="pincode"
+                            placeholder="Pincode">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="instructions">
+                    Order Notes
+                    <span>Optional</span>
+                </label>
+
+                <textarea
+                    id="instructions"
+                    name="instructions"
+                    rows="3"
+                    placeholder="Any delivery instructions or special requests?"></textarea>
+
+            </div>
+
+
+            <!-- CHECKOUT TOTAL -->
+
+            <div class="checkout-summary">
+
+                <div>
+
+                    <span>
+                        Subtotal
+                    </span>
+
+                    <strong id="checkoutSubtotal">
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Delivery
+                    </span>
+
+                    <strong id="checkoutDelivery">
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <div class="checkout-grand-total">
+
+                    <span>
+                        Total
+                    </span>
+
+                    <strong id="checkoutTotal">
+                        ₹0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="place-order-button">
+
+                Place Order
+
+            </button>
+
+            <p class="payment-note">
+                Payment integration will be connected here.
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= ORDER SUCCESS ================= -->
+
+<div class="success-overlay" id="successOverlay">
+
+    <div class="success-box">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <small>
+            ORDER RECEIVED
+        </small>
+
+        <h2>
+            Thank You!
+        </h2>
+
+        <p>
+            Your order has been recorded successfully.
+        </p>
+
+        <div class="order-number">
+            Order #<span id="orderNumber">0001</span>
+        </div>
+
+        <button
+            class="success-button"
+            onclick="closeSuccess()">
+
+            Back To Menu
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= BACKGROUND MUSIC ================= -->
+
+<audio id="restaurantMusic" loop>
+    <source src="restaurant-music2.mp3" type="audio/mpeg">
+</audio>
+
+<script src="script.js"></script>
+
+
+
+
+</body>
+</html>
