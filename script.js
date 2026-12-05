@@ -28,7 +28,7 @@ const showcaseItems = [
     {
         name: "Truffle Fries",
         price: "₹280",
-        image: "fries.png"
+        image: "Fries.png"
     },
     {
         name: "Lotus Cheesecake",
@@ -91,28 +91,10 @@ function renderShowcase() {
     }
 
 
-    /*
-        Duplicate the items.
-
-        This allows the CSS animation to move
-        continuously from right to left without
-        showing an empty space.
-    */
-
     track.innerHTML =
         createCards(showcaseItems) +
         createCards(showcaseItems);
 
-
-    /*
-        MAKE SHOWCASE CARDS CLICKABLE
-
-        When a customer clicks a food photo,
-        we find the matching .menu-item using
-        its existing data-name.
-
-        No IDs are required.
-    */
 
     track.querySelectorAll(".showcase-card").forEach(card => {
 
@@ -130,11 +112,6 @@ function renderShowcase() {
                 );
 
 
-            /*
-                If no matching menu item exists,
-                stop here instead of breaking the site.
-            */
-
             if (!menuItem) {
 
                 console.warn(
@@ -145,21 +122,11 @@ function renderShowcase() {
             }
 
 
-            /*
-                Smoothly scroll to the actual
-                menu item.
-            */
-
             menuItem.scrollIntoView({
                 behavior: "smooth",
                 block: "center"
             });
 
-
-            /*
-                Temporarily highlight the item
-                so the customer knows what they clicked.
-            */
 
             menuItem.classList.add(
                 "showcase-highlight"
@@ -186,7 +153,6 @@ function renderShowcase() {
 renderShowcase();
 
 
-
 /* =========================================================
    VARIABLES
 ========================================================= */
@@ -199,7 +165,6 @@ let cart =
 let orderType = "delivery";
 
 const DELIVERY_FEE = 50;
-
 
 
 /* =========================================================
@@ -255,6 +220,309 @@ const orderNumber =
     document.getElementById("orderNumber");
 
 
+/* =========================================================
+   MUSIC CONTROLS
+========================================================= */
+
+const restaurantMusic =
+    document.getElementById("restaurantMusic");
+
+const musicToggle =
+    document.getElementById("musicToggle");
+
+const musicMenu =
+    document.getElementById("musicMenu");
+
+const musicPlay =
+    document.getElementById("musicPlay");
+
+const musicMute =
+    document.getElementById("musicMute");
+
+const musicVolume =
+    document.getElementById("musicVolume");
+
+const musicVolumeValue =
+    document.getElementById("musicVolumeValue");
+
+
+let musicStarted = false;
+let musicMuted = false;
+
+
+/* =========================================================
+   INITIAL MUSIC SETTINGS
+========================================================= */
+
+if (restaurantMusic) {
+
+    restaurantMusic.volume =
+        musicVolume
+            ? Number(musicVolume.value)
+            : 0.12;
+
+}
+
+
+/* =========================================================
+   START MUSIC
+   BROWSERS REQUIRE USER INTERACTION
+========================================================= */
+
+function startMusic() {
+
+    if (!restaurantMusic) {
+        return;
+    }
+
+    if (musicMuted) {
+        return;
+    }
+
+    if (musicStarted) {
+        return;
+    }
+
+
+    restaurantMusic.play()
+        .then(() => {
+
+            musicStarted = true;
+
+            if (musicPlay) {
+                musicPlay.textContent =
+                    "❚❚ Pause Music";
+            }
+
+        })
+        .catch(error => {
+
+            console.log(
+                "Music could not start yet:",
+                error
+            );
+
+        });
+
+}
+
+
+/* =========================================================
+   START MUSIC ON FIRST USER INTERACTION
+========================================================= */
+
+document.addEventListener(
+    "pointerdown",
+    startMusic,
+    {
+        passive: true
+    }
+);
+
+document.addEventListener(
+    "keydown",
+    startMusic
+);
+
+
+/* =========================================================
+   MUSIC BUTTON
+========================================================= */
+
+if (musicToggle) {
+
+    musicToggle.addEventListener(
+        "click",
+        event => {
+
+            event.stopPropagation();
+
+            const isOpen =
+                musicMenu.classList.contains("active");
+
+
+            musicMenu.classList.toggle(
+                "active"
+            );
+
+
+            musicToggle.setAttribute(
+                "aria-expanded",
+                String(!isOpen)
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   PLAY / PAUSE MUSIC
+========================================================= */
+
+if (musicPlay) {
+
+    musicPlay.addEventListener(
+        "click",
+        event => {
+
+            event.stopPropagation();
+
+
+            if (!restaurantMusic) {
+                return;
+            }
+
+
+            if (
+                restaurantMusic.paused
+            ) {
+
+                musicMuted = false;
+
+                restaurantMusic.play()
+                    .then(() => {
+
+                        musicStarted = true;
+
+                        musicPlay.textContent =
+                            "❚❚ Pause Music";
+
+                    })
+                    .catch(error => {
+
+                        console.log(
+                            "Music could not play:",
+                            error
+                        );
+
+                    });
+
+            } else {
+
+                restaurantMusic.pause();
+
+                musicPlay.textContent =
+                    "▶ Play Music";
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   VOLUME CONTROL
+========================================================= */
+
+if (musicVolume) {
+
+    musicVolume.addEventListener(
+        "input",
+        () => {
+
+            const volume =
+                Number(musicVolume.value);
+
+
+            if (restaurantMusic) {
+
+                restaurantMusic.volume =
+                    volume;
+
+            }
+
+
+            if (musicVolumeValue) {
+
+                musicVolumeValue.textContent =
+                    `${Math.round(volume * 100)}%`;
+
+            }
+
+
+            if (volume > 0) {
+
+                musicMuted = false;
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   TURN OFF MUSIC
+========================================================= */
+
+if (musicMute) {
+
+    musicMute.addEventListener(
+        "click",
+        event => {
+
+            event.stopPropagation();
+
+
+            if (!restaurantMusic) {
+                return;
+            }
+
+
+            restaurantMusic.pause();
+
+            musicMuted = true;
+
+            musicStarted = false;
+
+
+            if (musicPlay) {
+
+                musicPlay.textContent =
+                    "▶ Play Music";
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   CLOSE MUSIC MENU WHEN CLICKING OUTSIDE
+========================================================= */
+
+document.addEventListener(
+    "click",
+    event => {
+
+        if (
+            musicMenu &&
+            musicToggle &&
+            !musicMenu.contains(event.target) &&
+            !musicToggle.contains(event.target)
+        ) {
+
+            musicMenu.classList.remove(
+                "active"
+            );
+
+            musicToggle.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        }
+
+    }
+);
+
 
 /* =========================================================
    MOBILE NAVIGATION
@@ -265,7 +533,9 @@ function toggleMenu() {
     const navLinks =
         document.getElementById("navLinks");
 
-    navLinks.classList.toggle("active");
+    navLinks.classList.toggle(
+        "active"
+    );
 
 }
 
@@ -276,16 +546,20 @@ document
     .querySelectorAll(".nav-links a")
     .forEach(link => {
 
-        link.addEventListener("click", () => {
+        link.addEventListener(
+            "click",
+            () => {
 
-            document
-                .getElementById("navLinks")
-                .classList.remove("active");
+                document
+                    .getElementById("navLinks")
+                    .classList.remove(
+                        "active"
+                    );
 
-        });
+            }
+        );
 
     });
-
 
 
 /* =========================================================
@@ -296,77 +570,87 @@ document
     .querySelectorAll(".add-to-cart")
     .forEach(button => {
 
-        button.addEventListener("click", () => {
+        button.addEventListener(
+            "click",
+            () => {
 
-            const menuItem =
-                button.closest(".menu-item");
+                const menuItem =
+                    button.closest(
+                        ".menu-item"
+                    );
 
-            const name =
-                menuItem.dataset.name;
+                const name =
+                    menuItem.dataset.name;
 
-            const price =
-                Number(menuItem.dataset.price);
+                const price =
+                    Number(
+                        menuItem.dataset.price
+                    );
 
 
-            const existingItem =
-                cart.find(
-                    item => item.name === name
+                const existingItem =
+                    cart.find(
+                        item =>
+                            item.name === name
+                    );
+
+
+                if (existingItem) {
+
+                    existingItem.quantity += 1;
+
+                } else {
+
+                    cart.push({
+
+                        name: name,
+
+                        price: price,
+
+                        quantity: 1
+
+                    });
+
+                }
+
+
+                saveCart();
+
+                updateCart();
+
+
+                const originalText =
+                    button.textContent;
+
+                button.textContent =
+                    "Added ✓";
+
+                button.classList.add(
+                    "added"
                 );
 
 
-            if (existingItem) {
+                setTimeout(
+                    () => {
 
-                existingItem.quantity += 1;
+                        button.textContent =
+                            originalText;
 
-            } else {
+                        button.classList.remove(
+                            "added"
+                        );
 
-                cart.push({
+                    },
+                    900
+                );
 
-                    name: name,
 
-                    price: price,
-
-                    quantity: 1
-
-                });
+                openCart();
 
             }
-
-
-            saveCart();
-
-            updateCart();
-
-
-            /* Button feedback */
-
-            const originalText =
-                button.textContent;
-
-            button.textContent =
-                "Added ✓";
-
-            button.classList.add("added");
-
-
-            setTimeout(() => {
-
-                button.textContent =
-                    originalText;
-
-                button.classList.remove("added");
-
-            }, 900);
-
-
-            /* Open cart */
-
-            openCart();
-
-        });
+        );
 
     });
-
 
 
 /* =========================================================
@@ -383,7 +667,6 @@ function saveCart() {
 }
 
 
-
 /* =========================================================
    UPDATE CART
 ========================================================= */
@@ -397,7 +680,6 @@ function updateCart() {
     updateTotals();
 
 }
-
 
 
 /* =========================================================
@@ -418,7 +700,6 @@ function updateCartCount() {
         totalItems;
 
 }
-
 
 
 /* =========================================================
@@ -457,78 +738,80 @@ function renderCart() {
     cartItemsContainer.innerHTML = "";
 
 
-    cart.forEach((item, index) => {
+    cart.forEach(
+        (item, index) => {
 
-        const cartItem =
-            document.createElement("div");
+            const cartItem =
+                document.createElement(
+                    "div"
+                );
 
-        cartItem.className =
-            "cart-item";
+            cartItem.className =
+                "cart-item";
 
 
-        cartItem.innerHTML = `
+            cartItem.innerHTML = `
 
-            <div>
+                <div>
 
-                <div class="cart-item-name">
-                    ${item.name}
+                    <div class="cart-item-name">
+                        ${item.name}
+                    </div>
+
+                    <div class="cart-item-price">
+                        ₹${item.price} each
+                    </div>
+
+                    <div class="quantity-controls">
+
+                        <button
+                            onclick="decreaseQuantity(${index})"
+                            aria-label="Decrease quantity">
+                            −
+                        </button>
+
+                        <span class="quantity-number">
+                            ${item.quantity}
+                        </span>
+
+                        <button
+                            onclick="increaseQuantity(${index})"
+                            aria-label="Increase quantity">
+                            +
+                        </button>
+
+                    </div>
+
                 </div>
 
-                <div class="cart-item-price">
-                    ₹${item.price} each
-                </div>
 
+                <div>
 
-                <div class="quantity-controls">
+                    <div class="cart-item-price">
+                        ₹${item.price * item.quantity}
+                    </div>
 
                     <button
-                        onclick="decreaseQuantity(${index})"
-                        aria-label="Decrease quantity">
-                        −
-                    </button>
+                        class="remove-item"
+                        onclick="removeItem(${index})">
 
-                    <span class="quantity-number">
-                        ${item.quantity}
-                    </span>
+                        Remove
 
-                    <button
-                        onclick="increaseQuantity(${index})"
-                        aria-label="Increase quantity">
-                        +
                     </button>
 
                 </div>
 
-            </div>
+            `;
 
 
-            <div>
+            cartItemsContainer.appendChild(
+                cartItem
+            );
 
-                <div class="cart-item-price">
-                    ₹${item.price * item.quantity}
-                </div>
-
-                <button
-                    class="remove-item"
-                    onclick="removeItem(${index})">
-
-                    Remove
-
-                </button>
-
-            </div>
-
-        `;
-
-
-        cartItemsContainer.appendChild(
-            cartItem
-        );
-
-    });
+        }
+    );
 
 }
-
 
 
 /* =========================================================
@@ -546,14 +829,15 @@ function increaseQuantity(index) {
 }
 
 
-
 /* =========================================================
    DECREASE QUANTITY
 ========================================================= */
 
 function decreaseQuantity(index) {
 
-    if (cart[index].quantity > 1) {
+    if (
+        cart[index].quantity > 1
+    ) {
 
         cart[index].quantity -= 1;
 
@@ -571,7 +855,6 @@ function decreaseQuantity(index) {
 }
 
 
-
 /* =========================================================
    REMOVE ITEM
 ========================================================= */
@@ -587,7 +870,6 @@ function removeItem(index) {
 }
 
 
-
 /* =========================================================
    CALCULATE SUBTOTAL
 ========================================================= */
@@ -598,14 +880,16 @@ function calculateSubtotal() {
 
         (total, item) =>
             total +
-            (item.price * item.quantity),
+            (
+                item.price *
+                item.quantity
+            ),
 
         0
 
     );
 
 }
-
 
 
 /* =========================================================
@@ -621,7 +905,9 @@ function calculateDelivery() {
     }
 
 
-    if (orderType === "pickup") {
+    if (
+        orderType === "pickup"
+    ) {
 
         return 0;
 
@@ -631,7 +917,6 @@ function calculateDelivery() {
     return DELIVERY_FEE;
 
 }
-
 
 
 /* =========================================================
@@ -676,7 +961,6 @@ function updateTotals() {
 }
 
 
-
 /* =========================================================
    OPEN CART
 ========================================================= */
@@ -695,7 +979,6 @@ function openCart() {
         "hidden";
 
 }
-
 
 
 /* =========================================================
@@ -718,7 +1001,6 @@ function closeCart() {
 }
 
 
-
 /* =========================================================
    OPEN CHECKOUT
 ========================================================= */
@@ -734,9 +1016,11 @@ function openCheckout() {
 
     closeCart();
 
+
     checkoutOverlay.classList.add(
         "active"
     );
+
 
     document.body.style.overflow =
         "hidden";
@@ -745,7 +1029,6 @@ function openCheckout() {
     updateTotals();
 
 }
-
 
 
 /* =========================================================
@@ -764,13 +1047,14 @@ function closeCheckout() {
 }
 
 
-
 /* =========================================================
    ORDER TYPE
 ========================================================= */
 
 document
-    .querySelectorAll(".order-type-button")
+    .querySelectorAll(
+        ".order-type-button"
+    )
     .forEach(button => {
 
         button.addEventListener(
@@ -873,7 +1157,6 @@ document
     });
 
 
-
 /* =========================================================
    CHECKOUT FORM
 ========================================================= */
@@ -893,7 +1176,9 @@ checkoutForm.addEventListener(
 
 
         const formData =
-            new FormData(checkoutForm);
+            new FormData(
+                checkoutForm
+            );
 
 
         const customer = {
@@ -972,17 +1257,6 @@ checkoutForm.addEventListener(
         );
 
 
-        /*
-            IMPORTANT:
-
-            This is where the real payment
-            system will eventually be connected.
-
-            For now we only simulate a
-            successful order.
-        */
-
-
         showSuccess(
             order.orderId
         );
@@ -1031,7 +1305,6 @@ checkoutForm.addEventListener(
 );
 
 
-
 /* =========================================================
    GENERATE ORDER NUMBER
 ========================================================= */
@@ -1048,7 +1321,6 @@ function generateOrderNumber() {
     return number.toString();
 
 }
-
 
 
 /* =========================================================
@@ -1072,7 +1344,6 @@ function showSuccess(id) {
 }
 
 
-
 /* =========================================================
    CLOSE SUCCESS
 ========================================================= */
@@ -1089,7 +1360,6 @@ function closeSuccess() {
 }
 
 
-
 /* =========================================================
    ESC KEY
 ========================================================= */
@@ -1098,7 +1368,9 @@ document.addEventListener(
     "keydown",
     event => {
 
-        if (event.key === "Escape") {
+        if (
+            event.key === "Escape"
+        ) {
 
             closeCart();
 
@@ -1110,7 +1382,6 @@ document.addEventListener(
 
     }
 );
-
 
 
 /* =========================================================
